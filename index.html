@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Magic Door — Universal Readings</title>
+  <meta name="description" content="The Magic Door — Premium universal readings including Tarot, Love Spells, SP Manifestation, Career Guidance and Personal Readings." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="The Magic Door" />
+  <meta property="og:description" content="Open the door to your destiny. Premium tarot, love, career and personal readings." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌟</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #F5D76E;
+      --gold-pale: #FFF8DC;
+      --gold-deep: #A8860C;
+      --sky-deep: #0B1426;
+      --sky-mid: #162040;
+      --sky-dawn: #1E3A5F;
+      --sky-mist: #2C5282;
+      --white: #FFFFFF;
+      --white-soft: #F9F6EF;
+      --silver: #C0C8D8;
+      --silver-bright: #E8EDF5;
+      --text-light: rgba(255,255,255,0.85);
+      --text-muted: rgba(255,255,255,0.6);
+      --border-gold: rgba(212,175,55,0.35);
+      --border-gold-strong: rgba(212,175,55,0.7);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background: var(--sky-deep);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    /* ───────────────── STARFIELD CANVAS ───────────────── */
+    #starCanvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ───────────────── NAVIGATION ───────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(180deg, rgba(11,20,38,0.97) 0%, rgba(11,20,38,0.0) 100%);
+      backdrop-filter: blur(8px);
+      transition: background 0.4s;
+    }
+    nav.scrolled { background: rgba(11,20,38,0.97); border-bottom: 1px solid var(--border-gold); }
+
+    .nav-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-shadow: 0 0 20px rgba(212,175,55,0.5);
+    }
+    .nav-logo span { color: var(--white); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--sky-deep);
+      padding: 0.55rem 1.4rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: box-shadow 0.3s, transform 0.2s;
+    }
+    .nav-cta:hover { box-shadow: 0 0 20px rgba(212,175,55,0.6); transform: translateY(-1px); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--gold); border-radius: 2px; transition: 0.3s; }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(11,20,38,0.98);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      color: var(--gold-light);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+    }
+    .mobile-close {
+      position: absolute;
+      top: 1.5rem; right: 2rem;
+      font-size: 2rem;
+      color: var(--gold);
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+
+    /* ───────────────── HERO ───────────────── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      background: radial-gradient(ellipse 120% 80% at 50% 0%, #1E3A5F 0%, #162040 40%, #0B1426 100%);
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: 20%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(212,175,55,0.12) 0%, transparent 70%);
+      pointer-events: none;
+      animation: pulseGlow 5s ease-in-out infinite;
+    }
+    @keyframes pulseGlow { 0%,100%{opacity:0.6;transform:translate(-50%,-50%) scale(1)} 50%{opacity:1;transform:translate(-50%,-50%) scale(1.15)} }
+
+    .hero-moon {
+      position: absolute;
+      top: 8%; right: 12%;
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #FFF8DC, #D4AF37 60%, #8B6914);
+      box-shadow: 0 0 40px rgba(212,175,55,0.4), 0 0 80px rgba(212,175,55,0.15);
+      animation: moonFloat 8s ease-in-out infinite;
+    }
+    @keyframes moonFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+    .hero-content { position: relative; z-index: 2; max-width: 800px; }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border-gold-strong);
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+      margin-bottom: 2rem;
+      background: rgba(212,175,55,0.06);
+      animation: fadeInDown 0.8s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+      animation: fadeInUp 0.9s ease 0.2s both;
+    }
+    .hero-title .line1 { display: block; color: var(--white); }
+    .hero-title .line2 {
+      display: block;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-deep));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 30px rgba(212,175,55,0.4));
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      animation: fadeInUp 0.9s ease 0.4s both;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.9s ease 0.55s both;
+    }
+
+    .btn-primary {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--sky-deep);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: box-shadow 0.3s, transform 0.2s;
+    }
+    .btn-primary:hover { box-shadow: 0 0 30px rgba(212,175,55,0.7); transform: translateY(-2px); }
+
+    .btn-outline {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold-strong);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn-outline:hover { background: rgba(212,175,55,0.1); transform: translateY(-2px); }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      animation: bounceDown 2s ease-in-out infinite;
+    }
+    .scroll-arrow { width: 20px; height: 20px; border-right: 1.5px solid var(--gold); border-bottom: 1.5px solid var(--gold); transform: rotate(45deg); }
+    @keyframes bounceDown { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+    /* ───────────────── SECTION COMMON ───────────────── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 2rem;
+    }
+
+    .section-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      font-style: italic;
+    }
+
+    .section-header { margin-bottom: 3.5rem; }
+    .section-header.centered { text-align: center; }
+    .section-header.centered .section-subtitle { margin: 0 auto; }
+
+    .gold-divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 1rem 0;
+    }
+    .centered .gold-divider { margin: 1rem auto; }
+
+    /* fade-in on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ───────────────── ZODIAC SEARCH ───────────────── */
+    #zodiac-search {
+      background: linear-gradient(180deg, var(--sky-deep) 0%, var(--sky-mid) 100%);
+      padding: 4rem 2rem;
+    }
+
+    .search-container {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .search-wrap {
+      position: relative;
+      margin-top: 2rem;
+    }
+    .search-input {
+      width: 100%;
+      padding: 1rem 3.5rem 1rem 1.5rem;
+      border-radius: 50px;
+      border: 1.5px solid var(--border-gold-strong);
+      background: rgba(255,255,255,0.05);
+      color: var(--white);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .search-input::placeholder { color: var(--text-muted); }
+    .search-input:focus { border-color: var(--gold); box-shadow: 0 0 20px rgba(212,175,55,0.2); }
+    .search-btn {
+      position: absolute;
+      right: 0.5rem; top: 50%;
+      transform: translateY(-50%);
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: box-shadow 0.3s;
+    }
+    .search-btn:hover { box-shadow: 0 0 15px rgba(212,175,55,0.6); }
+    .search-btn svg { width: 18px; height: 18px; stroke: var(--sky-deep); stroke-width: 2.5; fill: none; }
+
+    .zodiac-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+    .zodiac-chip {
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      border: 1px solid var(--border-gold);
+      background: rgba(212,175,55,0.06);
+      color: var(--text-light);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      white-space: nowrap;
+    }
+    .zodiac-chip:hover, .zodiac-chip.active {
+      background: rgba(212,175,55,0.18);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .zodiac-result {
+      margin-top: 2rem;
+      padding: 1.5rem 2rem;
+      border-radius: 16px;
+      border: 1px solid var(--border-gold);
+      background: rgba(212,175,55,0.05);
+      text-align: left;
+      display: none;
+    }
+    .zodiac-result.show { display: block; animation: fadeIn 0.4s ease; }
+    .zodiac-result h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .zodiac-result p { color: var(--text-light); font-size: 1rem; }
+    .zodiac-result .z-dates { font-family:'Inter',sans-serif; font-size:0.78rem; color:var(--gold-light); letter-spacing:0.08em; margin-bottom:0.5rem; }
+    .zodiac-result .z-element { font-family:'Inter',sans-serif; font-size:0.78rem; color:var(--silver); letter-spacing:0.05em; }
+
+    /* ───────────────── FEATURED READING ───────────────── */
+    #featured { background: linear-gradient(180deg, var(--sky-mid) 0%, #1a2d52 100%); }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .featured-card {
+      border-radius: 20px;
+      padding: 2.5rem;
+      border: 1px solid var(--border-gold);
+      background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(212,175,55,0.04) 100%);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s, box-shadow 0.35s;
+      cursor: pointer;
+    }
+    .featured-card::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,175,55,0.12), transparent);
+    }
+    .featured-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(212,175,55,0.1); }
+    .featured-card.large { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+
+    .card-icon {
+      font-size: 2.8rem;
+      margin-bottom: 1.2rem;
+      display: block;
+      filter: drop-shadow(0 0 12px rgba(212,175,55,0.4));
+    }
+    .card-tag {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.7rem;
+    }
+    .card-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+      line-height: 1.25;
+    }
+    .card-desc { font-size: 0.98rem; color: var(--text-muted); line-height: 1.7; }
+    .card-price {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      color: var(--gold);
+      margin-top: 1.2rem;
+      padding: 0.3rem 0.9rem;
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+    }
+
+    .featured-large-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .crystal-ball {
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(255,248,220,0.6) 0%, rgba(44,82,130,0.8) 35%, rgba(11,20,38,0.95) 70%);
+      box-shadow: 0 0 60px rgba(212,175,55,0.3), 0 0 120px rgba(44,82,130,0.3), inset 0 0 40px rgba(212,175,55,0.1);
+      animation: crystalPulse 4s ease-in-out infinite;
+      position: relative;
+    }
+    .crystal-ball::after {
+      content: '';
+      position: absolute;
+      top: 15%; left: 20%;
+      width: 35%; height: 35%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.35), transparent);
+    }
+    @keyframes crystalPulse { 0%,100%{box-shadow:0 0 60px rgba(212,175,55,0.3),0 0 120px rgba(44,82,130,0.3),inset 0 0 40px rgba(212,175,55,0.1)} 50%{box-shadow:0 0 90px rgba(212,175,55,0.5),0 0 160px rgba(44,82,130,0.4),inset 0 0 60px rgba(212,175,55,0.2)} }
+
+    /* ───────────────── CATEGORIES ───────────────── */
+    #categories { background: linear-gradient(180deg, #1a2d52 0%, var(--sky-deep) 100%); }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .cat-card {
+      border-radius: 20px;
+      padding: 2.2rem 1.5rem;
+      text-align: center;
+      border: 1px solid var(--border-gold);
+      background: linear-gradient(160deg, rgba(255,255,255,0.04), rgba(212,175,55,0.03));
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      cursor: pointer;
+    }
+    .cat-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.4), 0 0 25px rgba(212,175,55,0.12);
+      border-color: var(--gold);
+    }
+
+    .cat-glow {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.3s;
+      border-radius: 20px;
+    }
+    .cat-card:hover .cat-glow { opacity: 1; }
+    .cat-card:nth-child(1) .cat-glow { background: radial-gradient(circle at 50% 0%, rgba(255,100,150,0.08), transparent 60%); }
+    .cat-card:nth-child(2) .cat-glow { background: radial-gradient(circle at 50% 0%, rgba(150,100,255,0.08), transparent 60%); }
+    .cat-card:nth-child(3) .cat-glow { background: radial-gradient(circle at 50% 0%, rgba(100,200,255,0.08), transparent 60%); }
+    .cat-card:nth-child(4) .cat-glow { background: radial-gradient(circle at 50% 0%, rgba(212,175,55,0.12), transparent 60%); }
+
+    .cat-emoji {
+      font-size: 3rem;
+      margin-bottom: 1.2rem;
+      display: block;
+      filter: drop-shadow(0 0 10px rgba(212,175,55,0.3));
+    }
+    .cat-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.7rem;
+      letter-spacing: 0.04em;
+    }
+    .cat-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+    .cat-cta {
+      display: inline-block;
+      margin-top: 1.2rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border-bottom: 1px solid var(--border-gold);
+      padding-bottom: 2px;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .cat-cta:hover { color: var(--gold-light); }
+
+    /* ───────────────── TAROT CARDS ───────────────── */
+    #tarot { background: linear-gradient(180deg, var(--sky-deep) 0%, var(--sky-mid) 100%); }
+
+    .tarot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .tarot-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.4s, box-shadow 0.4s;
+      transform-style: preserve-3d;
+    }
+    .tarot-card:hover { transform: translateY(-10px) rotate(-1deg); box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 30px rgba(212,175,55,0.2); }
+
+    .tarot-inner {
+      border: 1px solid var(--border-gold-strong);
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(160deg, var(--sky-mid), var(--sky-deep));
+    }
+
+    .tarot-visual {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-size: 4rem;
+    }
+
+    .tarot-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: inherit;
+    }
+
+    .tarot-body { padding: 1.2rem; background: rgba(0,0,0,0.3); border-top: 1px solid var(--border-gold); }
+    .tarot-number {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+    .tarot-name {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+    .tarot-meaning { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+
+    /* ───────────────── QUOTES ───────────────── */
+    #quotes {
+      background: linear-gradient(180deg, var(--sky-mid) 0%, var(--sky-deep) 100%);
+      text-align: center;
+    }
+
+    .quotes-slider {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .quote-item {
+      display: none;
+      animation: fadeIn 0.6s ease;
+    }
+    .quote-item.active { display: block; }
+
+    @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+    .quote-mark {
+      font-family: 'Cinzel', serif;
+      font-size: 5rem;
+      color: var(--gold);
+      opacity: 0.2;
+      line-height: 0.5;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .quote-text {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-style: italic;
+      color: var(--white-soft);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+    .quote-author {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .quote-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 2.5rem;
+    }
+    .qdot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--border-gold-strong);
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .qdot.active { background: var(--gold); transform: scale(1.3); }
+
+    /* ───────────────── CONTACT ───────────────── */
+    #contact { background: linear-gradient(180deg, var(--sky-deep) 0%, var(--sky-mid) 100%); }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .contact-info p { font-size: 0.98rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 1.5rem; }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.9rem 1.8rem;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #fff;
+      border-radius: 50px;
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: box-shadow 0.3s, transform 0.2s;
+      margin-top: 0.5rem;
+    }
+    .whatsapp-btn:hover { box-shadow: 0 0 25px rgba(37,211,102,0.5); transform: translateY(-2px); }
+    .whatsapp-btn svg { width: 20px; height: 20px; fill: white; }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .form-input, .form-textarea {
+      padding: 0.85rem 1.1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: rgba(255,255,255,0.04);
+      color: var(--white);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      resize: none;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--text-muted); }
+    .form-input:focus, .form-textarea:focus { border-color: var(--gold); box-shadow: 0 0 12px rgba(212,175,55,0.15); }
+    .form-textarea { min-height: 110px; }
+
+    .form-submit {
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--sky-deep);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: box-shadow 0.3s, transform 0.2s;
+    }
+    .form-submit:hover { box-shadow: 0 0 25px rgba(212,175,55,0.6); transform: translateY(-2px); }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+      border-radius: 16px;
+      border: 1px solid rgba(37,211,102,0.4);
+      background: rgba(37,211,102,0.05);
+    }
+    .form-success.show { display: block; animation: fadeIn 0.4s ease; }
+    .form-success p { color: var(--white); font-style: italic; }
+
+    /* ───────────────── FOOTER ───────────────── */
+    footer {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(180deg, var(--sky-mid) 0%, #090e1d 100%);
+      border-top: 1px solid var(--border-gold);
+      padding: 3.5rem 2rem 2rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+    .footer-tagline { font-size: 0.95rem; font-style: italic; color: var(--text-muted); margin-bottom: 2rem; }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .social-link {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.3s;
+      font-size: 1.1rem;
+    }
+    .social-link:hover { border-color: var(--gold); color: var(--gold); background: rgba(212,175,55,0.08); transform: translateY(-3px); box-shadow: 0 0 15px rgba(212,175,55,0.25); }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .footer-links a {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-copy {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* ───────────────── RESPONSIVE ───────────────── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .featured-grid { grid-template-columns: 1fr; }
+      .featured-card.large { grid-column: span 1; grid-template-columns: 1fr; }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-moon { width: 70px; height: 70px; top: 12%; right: 5%; }
+    }
+
+    @media (max-width: 600px) {
+      .categories-grid { grid-template-columns: 1fr 1fr; }
+      .tarot-grid { grid-template-columns: repeat(2, 1fr); }
+      nav { padding: 0.9rem 1.2rem; }
+      section { padding: 4rem 1.2rem; }
+    }
+
+    @keyframes fadeInDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeInUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ STAR CANVAS ═══════════════ -->
+<canvas id="starCanvas"></canvas>
+
+<!-- ═══════════════ NAVIGATION ═══════════════ -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">The Magic <span>Door</span></a>
+  <ul class="nav-links">
+    <li><a href="#featured">Readings</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#tarot">Tarot</a></li>
+    <li><a href="#zodiac-search">Zodiac</a></li>
+    <li><a href="#quotes">Guidance</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/918866383635?text=Hello!%20I%20would%20like%20a%20personal%20reading.%20My%20Name:%20[Your%20Name]%20Birth%20Date:%20[DD/MM/YYYY]" target="_blank" class="nav-cta">Get Reading ✨</a>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#featured" onclick="closeMobileMenu()">Readings</a>
+  <a href="#categories" onclick="closeMobileMenu()">Categories</a>
+  <a href="#tarot" onclick="closeMobileMenu()">Tarot</a>
+  <a href="#zodiac-search" onclick="closeMobileMenu()">Zodiac</a>
+  <a href="#quotes" onclick="closeMobileMenu()">Guidance</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+</div>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-moon"></div>
+
+  <div class="hero-content">
+    <span class="hero-badge">✦ Premium Universal Readings ✦</span>
+    <h1 class="hero-title">
+      <span class="line1">The Magic</span>
+      <span class="line2">Door</span>
+    </h1>
+    <p class="hero-subtitle">Open the door to your destiny — tarot, love, manifestation &amp; beyond</p>
+    <div class="hero-buttons">
+      <a href="#featured" class="btn-primary">✨ Explore Readings</a>
+      <a href="https://wa.me/918866383635?text=Hello!%20I%20would%20like%20a%20personal%20reading.%20My%20Name:%20[Your%20Name]%20Birth%20Date:%20[DD/MM/YYYY]" target="_blank" class="btn-outline">💬 Personal Reading</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint">
+    <span>Scroll to discover</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ ZODIAC SEARCH ═══════════════ -->
+<section id="zodiac-search">
+  <div class="search-container reveal">
+    <span class="section-label">✦ Cosmic Guidance ✦</span>
+    <h2 class="section-title" style="font-size:2rem;">Search Your Zodiac Sign</h2>
+    <p class="section-subtitle" style="text-align:center;margin:0 auto 0;">Enter your sign to discover today's cosmic message</p>
+    <div class="search-wrap">
+      <input type="text" class="search-input" id="zodiacInput" placeholder="e.g. Aries, Scorpio, Pisces..." />
+      <button class="search-btn" onclick="searchZodiac()">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+    </div>
+    <div class="zodiac-grid" id="zodiacChips"></div>
+    <div class="zodiac-result" id="zodiacResult"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ FEATURED READINGS ═══════════════ -->
+<section id="featured">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-header reveal">
+      <span class="section-label">✦ Most Sought Readings ✦</span>
+      <h2 class="section-title">Featured Readings</h2>
+      <div class="gold-divider"></div>
+      <p class="section-subtitle">Each reading is channelled with love, clarity and divine intention</p>
+    </div>
+    <div class="featured-grid">
+      <div class="featured-card large reveal">
+        <div>
+          <span class="card-tag">✦ Signature Reading</span>
+          <div class="card-title" style="font-size:1.7rem;font-family:'Cinzel',serif;margin-bottom:1rem;">Personal Soul Reading</div>
+          <p class="card-desc">A deeply personalised reading that unveils your soul's journey, karmic patterns, and the energies surrounding your life. Share your name and birth date on WhatsApp for a transformative experience tailored exclusively for you.</p>
+          <a href="https://wa.me/918866383635?text=Hello!%20I%20want%20a%20Personal%20Soul%20Reading.%20My%20Name:%20[Name]%20Birth%20Date:%20[DD/MM/YYYY]" target="_blank" class="btn-primary" style="margin-top:1.5rem;font-size:0.8rem;">Book via WhatsApp 💬</a>
+        </div>
+        <div class="featured-large-visual">
+          <div class="crystal-ball"></div>
+        </div>
+      </div>
+
+      <div class="featured-card reveal">
+        <span class="card-icon">💖</span>
+        <div class="card-tag">Love & Relationships</div>
+        <div class="card-title">Love Spell Reading</div>
+        <p class="card-desc">Unlock the mysteries of your heart. Understand the energy between you and your person, and what the universe has planned for your love story.</p>
+        <span class="card-price">On Request</span>
+      </div>
+
+      <div class="featured-card reveal">
+        <span class="card-icon">🌙</span>
+        <div class="card-tag">Manifestation</div>
+        <div class="card-title">SP Manifestation Reading</div>
+        <p class="card-desc">Align your energy with your specific person. Discover the blocks, the bridges, and the cosmic timing for your manifestation to bloom.</p>
+        <span class="card-price">On Request</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CATEGORIES ═══════════════ -->
+<section id="categories">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-header centered reveal">
+      <span class="section-label">✦ What We Offer ✦</span>
+      <h2 class="section-title">Reading Categories</h2>
+      <div class="gold-divider"></div>
+      <p class="section-subtitle">Choose the path that calls to your soul</p>
+    </div>
+    <div class="categories-grid">
+      <div class="cat-card reveal">
+        <div class="cat-glow"></div>
+        <span class="cat-emoji">💕</span>
+        <div class="cat-name">Love Spell</div>
+        <p class="cat-desc">Powerful readings to attract, deepen and align love energy between souls. Discover what binds hearts together.</p>
+        <a href="https://wa.me/918866383635?text=I%20want%20a%20Love%20Spell%20Reading" target="_blank" class="cat-cta">Explore →</a>
+      </div>
+      <div class="cat-card reveal">
+        <div class="cat-glow"></div>
+        <span class="cat-emoji">🌠</span>
+        <div class="cat-name">SP Manifestation</div>
+        <p class="cat-desc">Cosmic clarity on your specific person. Remove blocks and align the universe's energy in your favour.</p>
+        <a href="https://wa.me/918866383635?text=I%20want%20an%20SP%20Manifestation%20Reading" target="_blank" class="cat-cta">Explore →</a>
+      </div>
+      <div class="cat-card reveal">
+        <div class="cat-glow"></div>
+        <span class="cat-emoji">💼</span>
+        <div class="cat-name">Career Guide</div>
+        <p class="cat-desc">Illuminate your professional path. Uncover hidden opportunities, the right timing, and your soul's true vocation.</p>
+        <a href="https://wa.me/918866383635?text=I%20want%20a%20Career%20Guide%20Reading" target="_blank" class="cat-cta">Explore →</a>
+      </div>
+      <div class="cat-card reveal">
+        <div class="cat-glow"></div>
+        <span class="cat-emoji">🔮</span>
+        <div class="cat-name">Personal Reading</div>
+        <p class="cat-desc">A bespoke reading about any area of your life. Send your name and birth date on WhatsApp to begin.</p>
+        <a href="https://wa.me/918866383635?text=Hello!%20I%20want%20a%20Personal%20Reading.%20My%20Name:%20[Name]%20Birth%20Date:%20[DD/MM/YYYY]" target="_blank" class="cat-cta">Book Now →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TAROT CARDS ═══════════════ -->
+<section id="tarot">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-header centered reveal">
+      <span class="section-label">✦ Major Arcana ✦</span>
+      <h2 class="section-title">Tarot Cards & Their Wisdom</h2>
+      <div class="gold-divider"></div>
+      <p class="section-subtitle">Ancient symbols carrying timeless truths for your journey</p>
+    </div>
+    <div class="tarot-grid" id="tarotGrid"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ QUOTES ═══════════════ -->
+<section id="quotes">
+  <div class="section-header centered reveal">
+    <span class="section-label">✦ Words of Light ✦</span>
+    <h2 class="section-title">Positive Guidance</h2>
+    <div class="gold-divider"></div>
+  </div>
+  <div class="quotes-slider reveal">
+    <div id="quotesContainer"></div>
+    <div class="quote-dots" id="quoteDots"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section id="contact">
+  <div style="max-width:1000px;margin:0 auto;">
+    <div class="section-header reveal">
+      <span class="section-label">✦ Connect With Us ✦</span>
+      <h2 class="section-title">Begin Your Journey</h2>
+      <div class="gold-divider"></div>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-info reveal">
+        <h3>Personal Reading via WhatsApp</h3>
+        <p>For a personal reading, send your <strong style="color:var(--gold-light)">full name</strong> and <strong style="color:var(--gold-light)">birth date</strong> (DD/MM/YYYY) on WhatsApp. Your reading will be channelled with love and divine intention within 24–48 hours.</p>
+        <a href="https://wa.me/918866383635?text=Hello!%20I%20would%20like%20a%20personal%20reading.%20My%20Name:%20[Your%20Name]%20Birth%20Date:%20[DD/MM/YYYY]" target="_blank" class="whatsapp-btn">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp: +91 8866383635
+        </a>
+
+        <div style="margin-top:2rem;">
+          <h3 style="margin-bottom:0.8rem;">Reach Me On</h3>
+          <p>📩 Send your questions, concerns or feedback via the form. I read every message with care.</p>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <form class="contact-form" id="contactForm" onsubmit="submitForm(event)">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-input" placeholder="Enter your full name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" placeholder="your@email.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Birth Date (for personal readings)</label>
+            <input type="text" class="form-input" placeholder="DD/MM/YYYY" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Your Message</label>
+            <textarea class="form-textarea" placeholder="Tell me what you seek guidance on..." required></textarea>
+          </div>
+          <button type="submit" class="form-submit">✨ Send Message</button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <p style="font-size:1.5rem;margin-bottom:0.5rem;">🌟</p>
+          <p>Your message has been received. The universe is already at work. I'll connect with you soon.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="footer-logo">✦ The Magic Door ✦</div>
+  <p class="footer-tagline">Where every soul finds its answer</p>
+
+  <div class="social-links">
+    <!-- Instagram -->
+    <a href="#" class="social-link" title="Instagram">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    </a>
+    <!-- Facebook -->
+    <a href="#" class="social-link" title="Facebook">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+    </a>
+    <!-- YouTube -->
+    <a href="#" class="social-link" title="YouTube">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+    </a>
+    <!-- Twitter/X -->
+    <a href="#" class="social-link" title="X / Twitter">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+    </a>
+    <!-- Pinterest -->
+    <a href="#" class="social-link" title="Pinterest">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.236 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.78 1.172-4.97 1.172-4.97s-.299-.598-.299-1.482c0-1.388.806-2.428 1.808-2.428.853 0 1.267.641 1.267 1.408 0 .858-.546 2.141-.828 3.33-.236.995.499 1.806 1.476 1.806 1.771 0 2.993-2.3 2.993-5.026 0-2.066-1.375-3.607-3.852-3.607-2.806 0-4.547 2.099-4.547 4.425 0 .806.239 1.373.612 1.81.17.203.195.285.132.52-.044.173-.148.59-.188.756-.061.244-.246.331-.451.241-1.266-.519-1.855-1.911-1.855-3.476 0-2.575 2.17-5.643 6.46-5.643 3.46 0 5.748 2.505 5.748 5.197 0 3.552-1.963 6.192-4.838 6.192-.965 0-1.872-.524-2.182-1.11l-.626 2.428c-.226.866-.836 1.948-1.244 2.608.937.289 1.931.445 2.961.445 5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+    </a>
+    <!-- WhatsApp -->
+    <a href="https://wa.me/918866383635" target="_blank" class="social-link" title="WhatsApp" style="border-color:rgba(37,211,102,0.4)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color:#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+  </div>
+
+  <nav class="footer-links">
+    <a href="#hero">Home</a>
+    <a href="#featured">Readings</a>
+    <a href="#categories">Categories</a>
+    <a href="#tarot">Tarot</a>
+    <a href="#quotes">Guidance</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <p class="footer-copy">© 2025 The Magic Door · All readings are for entertainment & spiritual guidance purposes · Crafted with ✦ love</p>
+</footer>
+
+<script>
+// ════════════════ STAR FIELD ANIMATION ════════════════
+(function() {
+  const canvas = document.getElementById('starCanvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, stars = [], silverStreaks = [];
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Static background stars
+  for (let i = 0; i < 200; i++) {
+    stars.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 1.5 + 0.3,
+      alpha: Math.random() * 0.7 + 0.2,
+      twinkleSpeed: Math.random() * 0.02 + 0.005,
+      twinklePhase: Math.random() * Math.PI * 2,
+      gold: Math.random() < 0.12,
+    });
+  }
+
+  // Silver star streaks (flowing)
+  function createStreak() {
+    return {
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * -100,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: Math.random() * 0.8 + 0.3,
+      r: Math.random() * 1.8 + 0.8,
+      alpha: 1,
+      tail: [],
+      maxTail: Math.floor(Math.random() * 8 + 5),
+      silver: true,
+    };
+  }
+
+  for (let i = 0; i < 18; i++) {
+    const s = createStreak();
+    s.y = Math.random() * window.innerHeight;
+    silverStreaks.push(s);
+  }
+
+  let t = 0;
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    t += 0.012;
+
+    // Draw background stars
+    stars.forEach(s => {
+      const tw = Math.sin(t * s.twinkleSpeed * 60 + s.twinklePhase);
+      const a = s.alpha + tw * 0.25;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      if (s.gold) {
+        ctx.fillStyle = `rgba(212,175,55,${Math.max(0, a)})`;
+      } else {
+        ctx.fillStyle = `rgba(200,210,230,${Math.max(0, a)})`;
+      }
+      ctx.fill();
+    });
+
+    // Draw silver flowing streaks
+    silverStreaks.forEach((s, i) => {
+      s.tail.unshift({ x: s.x, y: s.y });
+      if (s.tail.length > s.maxTail) s.tail.pop();
+
+      // Draw tail
+      s.tail.forEach((pt, ti) => {
+        const ta = (1 - ti / s.maxTail) * 0.6;
+        const tr = s.r * (1 - ti / s.maxTail);
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, tr, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(192,200,220,${ta})`;
+        ctx.fill();
+      });
+
+      // Draw head with silver glow
+      const grd = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 3);
+      grd.addColorStop(0, `rgba(220,230,250,0.9)`);
+      grd.addColorStop(0.4, `rgba(192,200,220,0.4)`);
+      grd.addColorStop(1, 'rgba(192,200,220,0)');
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r * 3, 0, Math.PI * 2);
+      ctx.fillStyle = grd;
+      ctx.fill();
+
+      s.x += s.vx;
+      s.y += s.vy;
+
+      if (s.y > H + 40) {
+        silverStreaks[i] = createStreak();
+      }
+    });
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ════════════════ NAVBAR SCROLL ════════════════
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ════════════════ MOBILE MENU ════════════════
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.add('open');
+});
+document.getElementById('mobileClose').addEventListener('click', closeMobileMenu);
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// ════════════════ SCROLL REVEAL ════════════════
+const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => revealObserver.observe(el));
+
+// ════════════════ ZODIAC DATA ════════════════
+const zodiacs = {
+  aries:     { symbol:'♈', dates:'March 21 – April 19', element:'🔥 Fire', reading:'The cosmos lights a fire beneath you, Aries. Bold new beginnings are calling — trust your instinct and step forward without hesitation. Your courage is your greatest gift right now.' },
+  taurus:    { symbol:'♉', dates:'April 20 – May 20', element:'🌿 Earth', reading:'Patience is your superpower, Taurus. The seeds you have carefully planted are about to break through the earth. Stay grounded and trust in divine timing — abundance is near.' },
+  gemini:    { symbol:'♊', dates:'May 21 – June 20', element:'💨 Air', reading:'Your mind is a constellation, Gemini. Conversations, connections and curious explorations will lead you to exactly where you need to be. Embrace your duality — it is your magic.' },
+  cancer:    { symbol:'♋', dates:'June 21 – July 22', element:'🌊 Water', reading:'Your intuition is speaking louder than ever, Cancer. Honour your emotions — they are sacred messengers. Home, family and emotional healing are bringing profound gifts right now.' },
+  leo:       { symbol:'♌', dates:'July 23 – August 22', element:'🔥 Fire', reading:'The spotlight is yours, Leo — and you deserve every beam of it. Step into your power with grace and confidence. Your creative energy is at its peak; share your light generously.' },
+  virgo:     { symbol:'♍', dates:'August 23 – September 22', element:'🌿 Earth', reading:'Your precision and devotion are transforming chaos into clarity, Virgo. A thoughtful decision you make now will ripple forward beautifully. Trust your discernment — it never fails you.' },
+  libra:     { symbol:'♎', dates:'September 23 – October 22', element:'💨 Air', reading:'Balance and beauty are your north stars, Libra. Relationships are being illuminated — old patterns are falling away to make space for genuine, soul-nourishing connections.' },
+  scorpio:   { symbol:'♏', dates:'October 23 – November 21', element:'🌊 Water', reading:'Transformation is your very nature, Scorpio. What is ending is making way for something far more powerful. Dive deep without fear — your metamorphosis is breathtaking.' },
+  sagittarius:{ symbol:'♐', dates:'November 22 – December 21', element:'🔥 Fire', reading:'The world is your teacher, Sagittarius. An adventure — physical or philosophical — is calling your name. Follow the path of wisdom and watch every door swing open for you.' },
+  capricorn: { symbol:'♑', dates:'December 22 – January 19', element:'🌿 Earth', reading:'Your quiet persistence is building something magnificent, Capricorn. Recognition and reward are closer than you think. Stay the course — the summit was always meant for you.' },
+  aquarius:  { symbol:'♒', dates:'January 20 – February 18', element:'💨 Air', reading:'You are ahead of your time, Aquarius. Your visionary ideas are seeds for the future. Connect with like-minded souls and let your authentic weirdness lead the way — it is your genius.' },
+  pisces:    { symbol:'♓', dates:'February 19 – March 20', element:'🌊 Water', reading:'You swim between worlds, Pisces — and that is your greatest gift. Your dreams are sending you messages. Pay attention to the magic unfolding around you; it is tailor-made for your soul.' },
+};
+
+// Build zodiac chips
+const chipsContainer = document.getElementById('zodiacChips');
+Object.keys(zodiacs).forEach(sign => {
+  const chip = document.createElement('button');
+  chip.className = 'zodiac-chip';
+  chip.textContent = zodiacs[sign].symbol + ' ' + sign.charAt(0).toUpperCase() + sign.slice(1);
+  chip.onclick = () => {
+    document.querySelectorAll('.zodiac-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    document.getElementById('zodiacInput').value = sign.charAt(0).toUpperCase() + sign.slice(1);
+    showZodiac(sign);
+  };
+  chipsContainer.appendChild(chip);
+});
+
+function searchZodiac() {
+  const val = document.getElementById('zodiacInput').value.trim().toLowerCase().replace(/[^a-z]/g,'');
+  if (zodiacs[val]) {
+    document.querySelectorAll('.zodiac-chip').forEach(c => {
+      c.classList.toggle('active', c.textContent.toLowerCase().includes(val));
+    });
+    showZodiac(val);
+  } else if (val) {
+    const res = document.getElementById('zodiacResult');
+    res.classList.add('show');
+    res.innerHTML = `<h3>Sign not found</h3><p>Try typing a zodiac sign like Aries, Taurus, Gemini...</p>`;
+  }
+}
+
+function showZodiac(sign) {
+  const z = zodiacs[sign];
+  const res = document.getElementById('zodiacResult');
+  res.classList.add('show');
+  res.innerHTML = `
+    <h3>${z.symbol} ${sign.charAt(0).toUpperCase()+sign.slice(1)}</h3>
+    <div class="z-dates">${z.dates}</div>
+    <div class="z-element">${z.element}</div>
+    <p style="margin-top:0.7rem">${z.reading}</p>
+  `;
+}
+
+document.getElementById('zodiacInput').addEventListener('keydown', e => { if (e.key === 'Enter') searchZodiac(); });
+
+// ════════════════ TAROT CARDS ════════════════
+const tarotCards = [
+  { num: 'I', name: 'The Magician', meaning: 'Manifestation, resourcefulness, power, inspired action', bg: 'linear-gradient(160deg,#1a1040,#2d1b6e)', emoji: '🌟' },
+  { num: 'II', name: 'The High Priestess', meaning: 'Intuition, sacred knowledge, divine feminine, the subconscious', bg: 'linear-gradient(160deg,#0d1f3c,#1a3a5c)', emoji: '🌙' },
+  { num: 'III', name: 'The Empress', meaning: 'Femininity, beauty, nature, abundance, fertility', bg: 'linear-gradient(160deg,#1a2a0d,#2d4a1a)', emoji: '🌸' },
+  { num: 'IV', name: 'The Emperor', meaning: 'Authority, structure, control, fatherhood, solid foundation', bg: 'linear-gradient(160deg,#3c1a0d,#6e2d1b)', emoji: '👑' },
+  { num: 'VI', name: 'The Lovers', meaning: 'Love, harmony, relationships, values alignment, choices', bg: 'linear-gradient(160deg,#3c0d1a,#6e1b2d)', emoji: '💖' },
+  { num: 'VII', name: 'The Chariot', meaning: 'Control, willpower, success, determination, triumph', bg: 'linear-gradient(160deg,#0d2040,#1a3060)', emoji: '⚡' },
+  { num: 'XI', name: 'Justice', meaning: 'Fairness, truth, cause and effect, law, balance', bg: 'linear-gradient(160deg,#1a1a0d,#3a3a1a)', emoji: '⚖️' },
+  { num: 'XII', name: 'The Hanged Man', meaning: 'Surrender, new perspective, pause, letting go', bg: 'linear-gradient(160deg,#0d3040,#1a5060)', emoji: '🔮' },
+  { num: 'XIII', name: 'Death', meaning: 'Endings, change, transformation, transition, new beginnings', bg: 'linear-gradient(160deg,#1a0d20,#3a1a40)', emoji: '🦋' },
+  { num: 'XIV', name: 'Temperance', meaning: 'Balance, moderation, patience, purpose, meaning', bg: 'linear-gradient(160deg,#0d2a1a,#1a4a2d)', emoji: '✨' },
+  { num: 'XVII', name: 'The Star', meaning: 'Hope, faith, purpose, renewal, spirituality', bg: 'linear-gradient(160deg,#0d1a3c,#1a2d6e)', emoji: '⭐' },
+  { num: 'XVIII', name: 'The Moon', meaning: 'Illusion, fear, the unconscious, mystery, imagination', bg: 'linear-gradient(160deg,#0d0d1a,#1a1a3c)', emoji: '🌕' },
+  { num: 'XIX', name: 'The Sun', meaning: 'Positivity, fun, warmth, success, vitality', bg: 'linear-gradient(160deg,#3c2a00,#6e5000)', emoji: '☀️' },
+  { num: 'XX', name: 'Judgement', meaning: 'Reflection, reckoning, awakening, inner calling', bg: 'linear-gradient(160deg,#1a0d0d,#3a1a1a)', emoji: '🎺' },
+  { num: 'XXI', name: 'The World', meaning: 'Completion, integration, accomplishment, travel, wholeness', bg: 'linear-gradient(160deg,#0d1a1a,#1a3a3a)', emoji: '🌍' },
+  { num: '0', name: 'The Fool', meaning: 'New beginnings, innocence, adventure, free spirit', bg: 'linear-gradient(160deg,#1a1a1a,#303050)', emoji: '🌈' },
+];
+
+const tarotGrid = document.getElementById('tarotGrid');
+tarotCards.forEach((card, i) => {
+  tarotGrid.innerHTML += `
+    <div class="tarot-card reveal" style="transition-delay:${i * 60}ms">
+      <div class="tarot-inner">
+        <div class="tarot-visual" style="background:${card.bg};">
+          <span style="position:relative;z-index:1;filter:drop-shadow(0 0 16px rgba(212,175,55,0.5));">${card.emoji}</span>
+          <div style="position:absolute;inset:0;border:2px solid rgba(212,175,55,0.25);border-radius:0;pointer-events:none;"></div>
+          <div style="position:absolute;top:8px;left:8px;right:8px;bottom:8px;border:1px solid rgba(212,175,55,0.12);border-radius:4px;pointer-events:none;"></div>
+          <div style="position:absolute;bottom:10px;width:100%;text-align:center;font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.25em;color:rgba(212,175,55,0.7);">THE MAGIC DOOR</div>
+        </div>
+        <div class="tarot-body">
+          <div class="tarot-number">Arcana ${card.num}</div>
+          <div class="tarot-name">${card.name}</div>
+          <div class="tarot-meaning">${card.meaning}</div>
+        </div>
+      </div>
+    </div>
+  `;
+});
+
+// ════════════════ POSITIVE QUOTES ════════════════
+const quotes = [
+  { text: 'The universe is always conspiring in your favour. Every delay is divine re-direction, every ending is a sacred beginning.', author: 'Universal Wisdom' },
+  { text: 'You are not just a star in someone else\'s story — you are the entire galaxy of your own.', author: 'The Magic Door' },
+  { text: 'Trust the timing of your life. Everything you have prayed for is on its way — often in forms more beautiful than you imagined.', author: 'Cosmic Truth' },
+  { text: 'Your sensitivity is not your weakness. It is your superpower — a direct line to the divine.', author: 'Soul Guidance' },
+  { text: 'Healing is not linear. Be gentle with yourself. Even the moon takes time to become full.', author: 'Lunar Wisdom' },
+  { text: 'What is meant for you cannot pass you by. Breathe. Trust. Receive.', author: 'The Magic Door' },
+  { text: 'Your energy is currency. Spend it wisely, invest it in people and dreams that return it tenfold.', author: 'Energy Alchemy' },
+];
+
+let currentQuote = 0;
+const quotesContainer = document.getElementById('quotesContainer');
+const quoteDots = document.getElementById('quoteDots');
+
+quotes.forEach((q, i) => {
+  quotesContainer.innerHTML += `
+    <div class="quote-item${i===0?' active':''}">
+      <span class="quote-mark">"</span>
+      <p class="quote-text">${q.text}</p>
+      <span class="quote-author">— ${q.author}</span>
+    </div>
+  `;
+  const dot = document.createElement('button');
+  dot.className = 'qdot' + (i === 0 ? ' active' : '');
+  dot.onclick = () => setQuote(i);
+  quoteDots.appendChild(dot);
+});
+
+function setQuote(n) {
+  document.querySelectorAll('.quote-item').forEach((q, i) => q.classList.toggle('active', i === n));
+  document.querySelectorAll('.qdot').forEach((d, i) => d.classList.toggle('active', i === n));
+  currentQuote = n;
+}
+
+// Auto-advance quotes
+setInterval(() => setQuote((currentQuote + 1) % quotes.length), 5500);
+
+// ════════════════ CONTACT FORM ════════════════
+function submitForm(e) {
+  e.preventDefault();
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('formSuccess').classList.add('show');
+}
+
+// ════════════════ RE-OBSERVE DYNAMICALLY ADDED ELEMENTS ════════════════
+setTimeout(() => {
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => revealObserver.observe(el));
+}, 300);
+</script>
+</body>
+</html>
